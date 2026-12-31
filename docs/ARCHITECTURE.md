@@ -104,7 +104,7 @@ The repository contains **only the `app/` module**. There is no root `settings.g
 | Repositories                              | Only JitPack is declared, in `app/build.gradle`. Any others would have been in the absent root `build.gradle`.                                                          |
 | Dependencies                              | `appcompat-v7`, `support-v13`, `recyclerview-v7`, `cardview-v7` (all 23.3.0; `cardview-v7` is declared but unused); `MPAndroidChart:v2.2.4`; `ink-page-indicator:1.1.1`; `eventbus:3.0.0`; `junit:4.12` (test) |
 
-The README's Quick start explains how to add the missing root files. Tests at `HEAD` are the Android Studio templates (`ExampleUnitTest`, `ApplicationTest`).
+The README's Quick start explains how to add the missing root files. The local JVM tests in `CalculatorsTest` cover both GPA calculators. The instrumentation test is still the Android Studio template (`ApplicationTest`).
 
 ## History in one paragraph
 

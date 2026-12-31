@@ -2,7 +2,7 @@
 
 The app answers one question: _given my semesters so far, what is the lowest GPA I can score next semester and still have a CGPA of at least 9.0 afterwards?_ It answers it for every plausible next-semester credit load from 16 to 27.
 
-This document derives the formula the code uses, connects it to amortized analysis (the idea behind the app's name), and works through examples. Line numbers refer to `HEAD` (`822bb5a`), with paths relative to
+This document derives the formula the code uses, connects it to amortized analysis (the idea behind the app's name), and works through examples. Source paths are relative to
 `app/src/main/java/abhinav/hackdev/co/amortizedanalysis/`.
 
 ## Contents
@@ -42,7 +42,7 @@ be the credits and grade points earned over the $k$ semesters entered so far.
 
 ## 2. CGPA
 
-**Code:** `Model/Entities/CalculateCGPA.getCGPA()`, L19–29.
+**Code:** `Model/Entities/CalculateCGPA.getCGPA()`, L15–24.
 
 CGPA is the credit-weighted mean of semester GPAs:
 
@@ -50,7 +50,7 @@ $$
 \mathrm{CGPA} = \frac{S}{C} = \frac{\sum_i g_i\,c_i}{\sum_i c_i}
 $$
 
-The loop accumulates $S$ into `finalCGPA` and $C$ into `totalCredits`, then divides (L20–25). After each submission, `MainActivity.printArrayList()` shows the result with a verdict (L158–162):
+Each call starts with zero grade points and credits, sums $S$ into `gradePoints` and $C$ into `totalCredits`, then divides (L16–22). After each submission, `MainActivity.printArrayList()` shows the result with a verdict (L158–162):
 
 | Condition           | Message                             |
 | ------------------- | ----------------------------------- |
@@ -136,6 +136,8 @@ If even $n = 27$ fails this test, every row in the dialog reads "Above 10".
 **No lower clamp.** If you are far above target, $g^{*}(n)$ can drop below 0. The app prints that negative number as-is; it only clamps the top, with "Above 10". A negative value means you would stay above 9 even with a GPA of 0.
 
 ## 6. Worked examples
+
+The JVM tests in `CalculatorsTest` check both examples below.
 
 ### A. The sample data shipped in the code
 

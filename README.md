@@ -212,7 +212,7 @@ CGPAAmortizedAnalysis/
 - [ ] Validate credits (> 0) so the CGPA can't become `NaN`
 - [ ] Make the target CGPA configurable instead of a hard-coded 9
 - [ ] Spread the deficit over several remaining semesters when one isn't enough ("Above 10")
-- [ ] Unit tests for `CalculateCGPA` and `CalculateAmortizedGPA`
+- [x] Unit tests for `CalculateCGPA` and `CalculateAmortizedGPA`
 - [ ] Add root Gradle files and migrate the build to current AGP/AndroidX
 - [ ] Persist entered semesters across rotation and restarts
 
