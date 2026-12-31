@@ -14,7 +14,7 @@ Please follow the [Code of Conduct](https://github.com/abhinav-adtechs/.github/b
 ## Working on the maths
 
 - [`docs/ALGORITHM.md`](docs/ALGORITHM.md) is the spec. If you change `CalculateCGPA` or `CalculateAmortizedGPA`, update the formulas, line references and worked examples in the same PR.
-- Keep the calculators free of Android UI code so they stay unit-testable. `CalculateCGPA` currently calls `android.util.Log.d`. In JVM unit tests, either remove that call or set `testOptions.unitTests.returnDefaultValues = true`.
+- Keep the calculators free of Android dependencies. After setting up the root build and wrapper, run `./gradlew :app:testDebugUnitTest` to run `CalculatorsTest` on the JVM. No emulator is needed for these tests.
 - Prefer explicit inputs (for example, a target CGPA parameter) over new hard-coded constants.
 
 ## Branches and commits
